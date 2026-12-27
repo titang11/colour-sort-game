@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f3ff">
+  <meta name="description" content="A relaxing colour sorting puzzle. Sort every colour into its own tube.">
+  <title>Colour Sort — A Little Puzzle Break</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Colour Sort home"><span class="brand-mark">●</span><span>colour<span class="brand-light">sort</span></span></a>
+      <button class="icon-button" id="soundToggle" type="button" aria-label="Toggle sound" title="Toggle sound">♪</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MOMENT OF CALM</div>
+      <h1>Sort the colours.<br><span>Clear your mind.</span></h1>
+      <p class="intro">Move the balls between tubes until every tube holds just one colour.</p>
+    </section>
+
+    <section class="game-panel" aria-label="Colour sorting game">
+      <div class="game-toolbar">
+        <div class="level-block">
+          <span class="mini-label">CURRENT LEVEL</span>
+          <div class="level-value">Level <strong id="levelNumber">1</strong></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="mini-label">MOVES</span><strong id="moveCount">0</strong></div>
+          <div class="stat"><span class="mini-label">TIME</span><strong id="timer">00:00</strong></div>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="Level progress"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="gameMessage" class="game-message" aria-live="polite">Choose a tube, then choose where its top colour should go.</div>
+
+      <div id="board" class="board" aria-label="Puzzle tubes"></div>
+
+      <div class="game-actions">
+        <button class="action-button secondary" id="undoButton" type="button" disabled><span>↶</span> Undo</button>
+        <button class="action-button secondary" id="restartButton" type="button"><span>⟲</span> Restart</button>
+        <button class="action-button primary" id="newGameButton" type="button">New puzzle <span>→</span></button>
+      </div>
+      <div class="hint-row"><span class="hint-icon">✦</span><span id="hintText">Tip: you can only pour onto an empty tube or the same colour.</span></div>
+    </section>
+
+    <footer class="footer">
+      <span>Made for a little brain break.</span>
+      <span class="footer-dot">✦</span>
+      <span id="bestScore">Best: —</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="winModal" hidden>
+    <section class="win-card" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="win-sparkle">✦</div>
+      <p class="eyebrow">PUZZLE COMPLETE</p>
+      <h2 id="winTitle">Beautifully sorted!</h2>
+      <p class="win-copy">Every colour has found its place.</p>
+      <div class="win-stats"><div><span>MOVES</span><strong id="finalMoves">0</strong></div><div><span>TIME</span><strong id="finalTime">00:00</strong></div></div>
+      <button class="action-button primary next-button" id="nextLevelButton" type="button">Next level <span>→</span></button>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
